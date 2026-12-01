@@ -1,0 +1,9 @@
+
+
+Flask
+gunicorn
+numpy
+opencv-python-headless
+scikit-learn==1.6.1
+joblib
+Pillow
