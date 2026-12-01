@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Microaneurysm Detection System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #183b65;
+        }
+
+        input, select, button {
+            padding: 12px;
+            margin: 12px;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            width: 380px;
+            margin: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .result {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Microaneurysm Detection System</h1>
+
+    <p>
+        Upload a retinal fundus image to view
+        predicted candidate regions.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input
+            type="file"
+            name="retinal_image"
+            accept=".jpg,.jpeg,.png"
+            required
+        >
+
+        <br>
+
+        <select name="model" required>
+            <option value="">Select Model</option>
+            <option value="SVM">SVM</option>
+            <option value="Decision Tree">Decision Tree</option>
+        </select>
+
+        <br>
+
+        <button type="submit">
+            Detect Microaneurysms
+        </button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+
+        <div class="result">
+
+            <h2>Prediction Results</h2>
+
+            <p>Selected Model: {{ result.model }}</p>
+
+            <p>
+                Predicted candidate regions:
+                {{ result.count }}
+            </p>
+
+            <h3>Original Image</h3>
+
+            <img src="{{ url_for('static', filename=result.original) }}">
+
+            <h3>Prediction Visualization</h3>
+
+            <img src="{{ url_for('static', filename=result.prediction) }}">
+
+            <p>
+                Red = SVM predictions.
+                Blue = Decision Tree predictions.
+                Only the selected model's colour is shown.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
