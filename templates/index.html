@@ -1,131 +1,428 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Microaneurysm Detection System</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #eef2f7;
-            text-align: center;
-            padding: 30px;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #12345a;
+            color: white;
+            padding: 25px 8%;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 14px;
         }
 
         .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            color: #12345a;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .card {
             background: white;
-            max-width: 850px;
-            margin: auto;
             padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            color: #12345a;
+            margin-bottom: 20px;
+        }
+
+        .upload-area {
+            border: 2px dashed #94a3b8;
             border-radius: 12px;
+            padding: 30px 15px;
+            text-align: center;
+            background: #f8fafc;
+            margin-bottom: 22px;
         }
 
-        h1 {
-            color: #183b65;
+        .upload-area p {
+            margin-bottom: 12px;
+            color: #64748b;
         }
 
-        input, select, button {
-            padding: 12px;
-            margin: 12px;
+        input[type="file"] {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            font-size: 15px;
+            margin: 10px 0 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #334155;
         }
 
         button {
+            width: 100%;
+            padding: 15px;
             background: #1769aa;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
+            transition: 0.3s;
         }
 
-        img {
-            max-width: 100%;
-            width: 380px;
-            margin: 10px;
+        button:hover {
+            background: #124d80;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        #preview {
+            display: none;
+            max-width: 300px;
+            max-height: 220px;
+            margin: 20px auto 0;
+            border-radius: 10px;
             border: 1px solid #ddd;
         }
 
         .error {
-            color: red;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
         }
 
-        .result {
-            margin-top: 25px;
+        .success {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .success h3 {
+            color: #047857;
+            margin-bottom: 15px;
+        }
+
+        .result-info {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .info-box {
+            flex: 1;
+            min-width: 180px;
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            border: 1px solid #dbeafe;
+        }
+
+        .info-box p {
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .info-box h2 {
+            color: #1769aa;
+        }
+
+        .images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .image-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .image-box h4 {
+            margin-bottom: 15px;
+            color: #12345a;
+        }
+
+        .image-box img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .note {
+            color: #64748b;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #12345a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .images {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 21px;
+            }
+
+            .container {
+                margin: 15px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
+<header>
+    <h1>Microaneurysm Detection System</h1>
+    <p>AI-Based Retinal Image Analysis</p>
+</header>
+
 <div class="container">
 
-    <h1>Microaneurysm Detection System</h1>
+    <div class="welcome">
+        <h2>Welcome to Retinal Analysis</h2>
+        <p>
+            Upload a retinal fundus image and select a
+            Machine Learning model to detect suspected
+            microaneurysm candidate regions.
+        </p>
+    </div>
 
-    <p>
-        Upload a retinal fundus image to view
-        predicted candidate regions.
-    </p>
+    <div class="card">
 
-    <form method="POST" enctype="multipart/form-data">
+        <h3>Image Analysis</h3>
 
-        <input
-            type="file"
-            name="retinal_image"
-            accept=".jpg,.jpeg,.png"
-            required
-        >
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
 
-        <br>
+        <form method="POST"
+              enctype="multipart/form-data"
+              id="predictionForm">
 
-        <select name="model" required>
-            <option value="">Select Model</option>
-            <option value="SVM">SVM</option>
-            <option value="Decision Tree">Decision Tree</option>
-        </select>
+            <div class="upload-area">
 
-        <br>
+                <p><strong>Upload Retinal Fundus Image</strong></p>
 
-        <button type="submit">
-            Detect Microaneurysms
-        </button>
+                <p>Supported formats: JPG, JPEG, PNG</p>
 
-    </form>
+                <input
+                    type="file"
+                    name="retinal_image"
+                    accept=".jpg,.jpeg,.png"
+                    id="imageInput"
+                    required
+                >
 
-    {% if error %}
-        <p class="error">{{ error }}</p>
-    {% endif %}
+                <img id="preview" alt="Image preview">
+
+            </div>
+
+            <label>Select Machine Learning Model</label>
+
+            <select name="model" required>
+
+                <option value="">Choose a model</option>
+
+                <option value="SVM"
+                    {% if result and result.model == "SVM" %}selected{% endif %}>
+                    Support Vector Machine (SVM)
+                </option>
+
+                <option value="Decision Tree"
+                    {% if result and result.model == "Decision Tree" %}selected{% endif %}>
+                    Decision Tree
+                </option>
+
+            </select>
+
+            <button type="submit" id="submitBtn">
+                Detect Microaneurysms
+            </button>
+
+        </form>
+
+    </div>
 
     {% if result %}
 
-        <div class="result">
+    <div class="card">
 
-            <h2>Prediction Results</h2>
+        <div class="success">
+            <h3>Analysis Completed Successfully!</h3>
 
-            <p>Selected Model: {{ result.model }}</p>
+            <div class="result-info">
 
-            <p>
-                Predicted candidate regions:
-                {{ result.count }}
-            </p>
+                <div class="info-box">
+                    <p>Selected Model</p>
+                    <h2 style="font-size:19px;">
+                        {{ result.model }}
+                    </h2>
+                </div>
 
-            <h3>Original Image</h3>
+                <div class="info-box">
+                    <p>Predicted Candidate Regions</p>
+                    <h2>{{ result.count }}</h2>
+                </div>
 
-            <img src="{{ url_for('static', filename=result.original) }}">
+            </div>
+        </div>
 
-            <h3>Prediction Visualization</h3>
+        <h3>Prediction Visualization</h3>
 
-            <img src="{{ url_for('static', filename=result.prediction) }}">
+        <div class="images">
 
-            <p>
-                Red = SVM predictions.
-                Blue = Decision Tree predictions.
-                Only the selected model's colour is shown.
-            </p>
+            <div class="image-box">
+                <h4>Original Retinal Image</h4>
+
+                <img
+                    src="{{ url_for('static', filename=result.original) }}"
+                    alt="Original retinal image"
+                >
+            </div>
+
+            <div class="image-box">
+                <h4>Detection Result</h4>
+
+                <img
+                    src="{{ url_for('static', filename=result.prediction) }}"
+                    alt="Prediction visualization"
+                >
+            </div>
 
         </div>
 
+        <p class="note">
+            Red indicates SVM predictions.
+            Blue indicates Decision Tree predictions.
+            The visualization displays the selected model's
+            predicted candidate regions.
+        </p>
+
+    </div>
+
     {% endif %}
 
+    <div class="note">
+        <strong>Project:</strong> Microaneurysm Detection
+        using Machine Learning<br>
+        <strong>Models:</strong> SVM and Decision Tree
+    </div>
+
 </div>
+
+<footer>
+    Microaneurysm Detection System | MCA Project
+</footer>
+
+<script>
+
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+
+    imageInput.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (file) {
+
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+
+        } else {
+
+            preview.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("predictionForm")
+        .addEventListener("submit", function() {
+
+            const button = document.getElementById("submitBtn");
+
+            button.innerText = "Processing Image...";
+            button.disabled = true;
+
+        });
+
+</script>
 
 </body>
 </html>
